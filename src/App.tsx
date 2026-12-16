@@ -63,6 +63,7 @@ const resources: Record<string,Resource[]> = {
   'E-commerce Operations': [
     {title:'Online Products',table:'products',description:'Manage the product catalogue used by online channels.',fields:[F('sku','SKU','text',true),F('name','Product name','text',true),F('description','Description','textarea'),F('category','Category'),F('unit','Unit','text',true),F('cost_price','Cost price','number'),F('sale_price','Sale price','number'),F('is_active','Active','checkbox')],columns:['sku','name','category','sale_price','is_active']},
     {title:'Online Orders',table:'sales_orders',description:'Review orders from connected sales channels.',fields:[F('order_number','Order number','text',true),F('order_date','Order date','date',true),F('currency','Currency','text',true),F('total','Total','number'),F('status','Status','select',true,['draft','confirmed','fulfilled','cancelled'])],columns:['order_number','order_date','total','currency','status']}
+  ,
   '__inventoryExtras': [
     {title:'Stock Balances',table:'stock_balances',description:'Live on-hand and reserved quantities by warehouse.',fields:[F('warehouse_id','Warehouse ID','text',true),F('product_id','Product ID','text',true),F('quantity','On-hand quantity','number',true),F('reserved_quantity','Reserved quantity','number')],columns:['warehouse_id','product_id','quantity','reserved_quantity','updated_at']},
     {title:'Inventory Locations',table:'inventory_locations',description:'Bin, receiving, picking and shipping locations.',fields:[F('warehouse_id','Warehouse ID','text',true),F('code','Location code','text',true),F('name','Location name','text',true),F('location_type','Location type','select',true,['receiving','storage','picking','shipping','quarantine']),F('is_active','Active','checkbox')],columns:['warehouse_id','code','name','location_type','is_active']},
@@ -100,8 +101,6 @@ const resources: Record<string,Resource[]> = {
   '__adminExtras': [
     {title:'Branches',table:'branches',description:'Manage company branches and branch managers.',fields:[F('name','Branch name','text',true),F('code','Branch code'),F('address','Address','textarea'),F('phone','Phone'),F('manager_user_id','Manager user ID'),F('is_active','Active','checkbox')],columns:['name','code','address','phone','manager_user_id','is_active']},
     {title:'User Role Assignments',table:'user_role_assignments',description:'Assign scoped operational roles to existing company members.',fields:[F('user_id','Member user ID','text',true),F('role','Role','select',true,['group_owner','company_admin','branch_manager','department_manager','finance_manager','inventory_manager','hr_manager','employee']),F('branch_id','Branch ID'),F('department_id','Department ID'),F('legal_entity_id','Legal entity ID')],columns:['user_id','role','branch_id','department_id','legal_entity_id','created_at']}
-  ]
-
   ]
 };
 
