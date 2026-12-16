@@ -85,7 +85,7 @@ button:focus-visible{outline:2px solid #b7a4ff;outline-offset:3px}
 .orbit-two{inset:19%;border-style:dashed;border-color:#67e8d177 #f19bb866 #a78bfa88 #67e8d177;transform:rotateX(66deg) rotateY(-18deg);animation:orbit-reverse 9s linear infinite}
 .neural-orbit i{position:absolute;left:17%;top:7%;width:9px;height:9px;border-radius:50%;background:#f4bd75;box-shadow:0 0 18px #f4bd75}
 .neural-core{position:relative;width:62%;height:62%;display:grid;place-items:center;color:#c4b5fd;border-radius:50%;background:radial-gradient(circle,#29314f99,#14283b66 68%,transparent 70%);overflow:hidden;animation:core-float 4.6s ease-in-out infinite}
-.neural-core svg{filter:drop-shadow(0 0 12px #a78bfa99);stroke:url(#brain-gradient);animation:brain-turn 18s ease-in-out infinite}
+.neural-core svg{filter:drop-shadow(0 0 12px #a78bfa99);clip-path:inset(0 0 0 24%);animation:brain-turn 18s ease-in-out infinite}
 .core-scan{position:absolute;inset:18% 0 auto;height:1px;background:linear-gradient(90deg,transparent,#67e8d1,transparent);box-shadow:0 0 15px #67e8d1;animation:scan-pass 3.8s ease-in-out infinite}
 .neural-node{position:absolute;width:7px;height:7px;border-radius:50%;background:#67e8d1;box-shadow:0 0 15px #67e8d1}
 .node-a{top:20%;right:20%;animation:node-pulse 2s infinite}
@@ -107,3 +107,5 @@ button:focus-visible{outline:2px solid #b7a4ff;outline-offset:3px}
 @media(max-width:900px){.neural-stage{right:-7%;top:26%;width:45vw;opacity:.38}.hero{max-width:65%}}
 @media(max-width:760px){.neural-stage{right:-14%;top:5%;width:62vw;opacity:.19}.hero{max-width:100%}.auth-side{background:radial-gradient(ellipse at 90% 5%,#332b4b 0%,#0d1725 46%)}}
 @media(prefers-reduced-motion:reduce){.neural-stage,.neural-orbit,.neural-halo,.neural-core,.neural-core svg,.core-scan,.neural-node{animation:none!important}}
+
+@media(min-width:901px){.hero{max-width:58%}.neural-stage{right:1%;width:min(42vw,360px)}}
