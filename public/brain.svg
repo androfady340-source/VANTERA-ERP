@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none">
-<g stroke="#83D7D0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M176 58c-13-27-45-34-66-16-11 9-16 22-15 36-24 3-40 25-36 49-22 15-26 45-9 65-8 25 7 51 32 57 7 22 31 34 53 26 12 16 31 22 49 15V58Z"/>
-<path d="M184 58c13-27 45-34 66-16 11 9 16 22 15 36 24 3 40 25 36 49 22 15 26 45 9 65 8 25-7 51-32 57-7 22-31 34-53 26-12 16-31 22-49 15V58Z"/>
-<path d="M180 53v236" stroke="#E7B66C" stroke-width="4"/>
-<path d="M95 96c20 0 28 13 28 28s-11 22-25 22M61 151c19-4 35 6 35 24s-12 28-28 28M111 244c-2-21 11-32 27-32s24 9 24 24M265 96c-20 0-28 13-28 28s11 22 25 22M299 151c-19-4-35 6-35 24s12 28 28 28M249 244c2-21-11-32-27-32s-24 9-24 24"/>
-<path d="M123 124h30l13 13M95 174h30l13 13M138 236h19l12-12M237 124h-30l-13 13M265 174h-30l-13 13M222 236h-19l-12-12" stroke="#F0B76C" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" fill="none">
+<defs>
+ <linearGradient id="edge" x1="64" y1="48" x2="352" y2="318" gradientUnits="userSpaceOnUse"><stop stop-color="#65E8D4"/><stop offset=".48" stop-color="#69AFFF"/><stop offset="1" stop-color="#B69AFF"/></linearGradient>
+ <linearGradient id="wire" x1="95" y1="70" x2="324" y2="294" gradientUnits="userSpaceOnUse"><stop stop-color="#70E8D4"/><stop offset="1" stop-color="#E9B76C"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#5EDFCB" stop-opacity=".24"/><stop offset="1" stop-color="#5EDFCB" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="210" cy="180" r="164" fill="url(#glow)"/>
+<path d="M205 72c-15-27-52-35-77-16-15 11-22 29-19 47-29 2-51 26-49 55-23 17-28 50-10 73-7 27 10 54 37 59 10 25 38 37 64 27 17 22 42 28 64 17V72Z" stroke="url(#edge)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 72c15-27 52-35 77-16 15 11 22 29 19 47 29 2 51 26 49 55 23 17 28 50 10 73 7 27-10 54-37 59-10 25-38 37-64 27-17 22-42 28-64 17V72Z" stroke="url(#edge)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 64v257" stroke="#D8E7F5" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+<g stroke="url(#wire)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M111 111h43l22 22v29M75 174h52l22 22v31M125 267h35l20-20v-24M309 111h-43l-22 22v29M345 174h-52l-22 22v31M295 267h-35l-20-20v-24"/>
+ <path d="M176 133h-20M145 196h-18M180 247h-20M244 133h20M275 196h18M240 247h20"/>
 </g>
-<g fill="#F0B76C"><circle cx="166" cy="137" r="6"/><circle cx="138" cy="187" r="6"/><circle cx="169" cy="224" r="6"/><circle cx="194" cy="137" r="6"/><circle cx="222" cy="187" r="6"/><circle cx="191" cy="224" r="6"/></g>
+<g fill="#E9B76C"><circle cx="176" cy="162" r="7"/><circle cx="149" cy="196" r="7"/><circle cx="180" cy="247" r="7"/><circle cx="244" cy="162" r="7"/><circle cx="271" cy="196" r="7"/><circle cx="240" cy="247" r="7"/></g>
+<g fill="#6FE5D4"><circle cx="111" cy="111" r="5"/><circle cx="309" cy="111" r="5"/><circle cx="75" cy="174" r="5"/><circle cx="345" cy="174" r="5"/></g>
 </svg>
