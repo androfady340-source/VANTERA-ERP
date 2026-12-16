@@ -1,1 +1,1 @@
-{"name":"VANTERA ERP","short_name":"VANTERA","start_url":"/","display":"standalone","background_color":"#0b1422","theme_color":"#0b1422"}
+{"name":"VANTERA ERP","short_name":"VANTERA","start_url":"/","scope":"/","display":"standalone","background_color":"#0b1422","theme_color":"#0b1422","description":"Enterprise operations workspace","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
