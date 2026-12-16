@@ -107,12 +107,12 @@ const resources: Record<string,Resource[]> = {
 // Extend the eight active work areas with additional, database-backed options.
 // Reports are read-only data views so reporting users cannot alter source records.
 resources['Manufacturing'].push(
-  {...resources['Inventory & Warehouses'][0], title:'Materials & Products', description:'Review raw materials and finished goods available to production.'},
-  {...resources['Inventory & Warehouses'][2], title:'Material Stock Movements', description:'Review receipts, issues and adjustments affecting production materials.'}
+  {...resources['Inventory & Warehouses'][0], title:'Materials & Products', description:'Read-only product catalogue for production planning.', readOnly:true},
+  {...resources['Inventory & Warehouses'][2], title:'Material Stock Movements', description:'Read-only view of receipts, issues and adjustments affecting production materials.', readOnly:true}
 );
 resources['Projects & Operations'].push(
-  {...resources['Human Resources'][0], title:'Project Team Directory', description:'Browse employee records when assigning project teams.'},
-  {...resources['Documents & Workflow'][0], title:'Project Documents Register', description:'Browse company documents relevant to project delivery.'}
+  {...resources['Human Resources'][0], title:'Project Team Directory', description:'Read-only employee directory for project team planning.', readOnly:true},
+  {...resources['Documents & Workflow'][0], title:'Project Documents Register', description:'Read-only register of company documents relevant to project delivery.', readOnly:true}
 );
 resources['Reports & BI'] = [
   {...resources['Sales & CRM'][1], title:'Sales Snapshot', description:'Read-only sales order dataset for business reporting.', readOnly:true},
