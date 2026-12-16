@@ -160,13 +160,13 @@ const defaultResourceTitles: Record<string,string[]> = {
   'Procurement':['Suppliers','Purchase Orders'],
   'Inventory & Warehouses':['Products','Warehouses','Stock Movements'],
   'Human Resources':['Employees','Attendance','Payroll Runs'],
-  'Manufacturing':['Production Orders'],
+  'Manufacturing':['Production Orders','Materials & Products'],
   'Projects & Operations':['Projects','Tasks'],
   'POS & Retail':['POS Transactions'],
   'Assets Management':['Fixed Assets'],
   'Logistics':['Shipments'],
   'Documents & Workflow':['Business Documents'],
-  'Reports & BI':['Sales Snapshot'],
+  'Reports & BI':['Sales Snapshot','Invoice Snapshot','Expense Snapshot'],
   'E-commerce Operations':['Online Products','Online Orders'],
   'Administration & Security':['Branches','User Role Assignments']
 };
