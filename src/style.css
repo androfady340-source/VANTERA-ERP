@@ -32,3 +32,78 @@
 @keyframes module-arrive{from{opacity:0;transform:translate3d(0,30px,0) scale(.97);filter:blur(4px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
 @keyframes row-arrive{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.main:before,.main:after,.content>.welcome,.content>.stats article,.content>.join-panel,.content>.heading,.content>.modules .module,.data-card,.data-card tbody tr{animation:none!important}.module,.module-icon{transition:none!important}}
+
+/* VANTERA visual system: multi-tone enterprise accents and neural-core motion */
+:root{--v-purple:#a78bfa;--v-cyan:#67e8d1;--v-amber:#f4bd75;--v-rose:#f19bb8;--v-blue:#75a9ff;--v-ink:#0b1422}
+.auth .visual{background:radial-gradient(ellipse at 73% 42%,#382b58 0%,#1b2942 37%,#101a2b 72%,#0b1422 100%)}
+.visual:after{border-color:#b89aff33;box-shadow:0 0 0 48px #b89aff0c,0 0 0 104px #6ee7d70a,0 0 100px #a78bfa24}
+.logo b{background:linear-gradient(145deg,#c4b5fd,#67e8d1 72%,#f4bd75);box-shadow:0 0 28px #a78bfa44}
+.kicker{color:#9cdbd7}
+.hero h1 i{color:#b9a5ff;text-shadow:0 0 38px #a78bfa55}
+.tabs button.on{border-color:var(--v-purple);color:#e8e0ff}
+.auth-box input:focus,.auth-box select:focus{border-color:var(--v-purple);box-shadow:0 0 0 3px #a78bfa1c}
+.submit{background:linear-gradient(105deg,#a78bfa,#68d8d0 54%,#f3c17c);background-size:220% 100%;color:#111827}
+.submit:hover{box-shadow:0 10px 32px #a78bfa40}
+.join{color:#8de1d7}
+.org>span,.user>span,.avatar{background:linear-gradient(145deg,#473d70,#205b62);color:#d8d0ff}
+.nav.active{background:linear-gradient(100deg,#30294d,#173d45);color:#d1c5ff;box-shadow:inset 2px 0 #b19aff,0 4px 18px #9b8af01a}
+.nav:hover{background:#1d2a40}
+.secure-card{color:var(--v-cyan)}
+.main header{background:linear-gradient(90deg,#111a2b,#151d30 55%,#102329)}
+.stats article,.join-panel,.module{background:linear-gradient(145deg,#19243a,#111f2e 72%);border-color:#2d3b52}
+.stats article:nth-child(4n+1){border-top:2px solid #a78bfa}
+.stats article:nth-child(4n+2){border-top:2px solid #67e8d1}
+.stats article:nth-child(4n+3){border-top:2px solid #f4bd75}
+.stats article:nth-child(4n){border-top:2px solid #f19bb8}
+.module:nth-child(4n+1) .module-icon{background:#332c50;color:#c1adff}
+.module:nth-child(4n+2) .module-icon{background:#183f42;color:#78e4d5}
+.module:nth-child(4n+3) .module-icon{background:#493721;color:#f4c17b}
+.module:nth-child(4n) .module-icon{background:#482d42;color:#f2a9c4}
+.module:hover{border-color:#8c82bd;box-shadow:0 16px 36px #05081388}
+.module:hover .module-icon{box-shadow:0 0 25px currentColor}
+.primary-btn{background:linear-gradient(105deg,#a78bfa,#6cddd0);border-color:#9b9bea;color:#101727}
+.primary-btn:hover{box-shadow:0 8px 22px #9b8af044}
+.outline-btn:hover,.resource-tabs button:hover,.resource-tabs button.selected{border-color:#8f83c9;color:#d8ccff;background:#282644}
+.code code{color:#8ee5d7}
+.code button,.report-links button{background:#242b45;border-color:#514a76;color:#c6b8ff}
+.code button:hover,.report-links button:hover{background:#343257}
+.data-card{border-color:#344057}
+.table-toolbar,.heading,.welcome{animation:section-arrive .62s cubic-bezier(.2,.8,.2,1) both}
+.content{animation:page-arrive .72s cubic-bezier(.18,.75,.25,1) both}
+.content .data-card{animation:card-arrive .55s .08s both}
+.resource-tabs button{animation:tab-arrive .42s both}
+.resource-tabs button:nth-child(2){animation-delay:.05s}
+.resource-tabs button:nth-child(3){animation-delay:.1s}
+.resource-tabs button:nth-child(4){animation-delay:.15s}
+tbody tr{animation:row-arrive .38s both}
+.primary-btn,.outline-btn,.icon-btn,.nav,.module,.stats article,.join-panel,.date,.code button{will-change:transform}
+button:focus-visible{outline:2px solid #b7a4ff;outline-offset:3px}
+.neural-stage{position:absolute;z-index:1;right:4%;top:25%;width:min(43vw,390px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 18px 50px #080b1c88);animation:neural-arrive 1.2s .12s both}
+.neural-halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#a78bfa1c 0%,#67e8d10d 45%,transparent 72%);box-shadow:0 0 65px #a78bfa20,inset 0 0 45px #67e8d711;animation:halo-breathe 5s ease-in-out infinite}
+.neural-orbit{position:absolute;border-radius:50%;border:1px solid #b8a6ff66;box-shadow:0 0 18px #a78bfa26,inset 0 0 18px #67e8d411}
+.orbit-one{inset:9%;border-right-color:#67e8d1;border-bottom-color:#f4bd75;animation:orbit-spin 13s linear infinite}
+.orbit-two{inset:19%;border-style:dashed;border-color:#67e8d177 #f19bb866 #a78bfa88 #67e8d177;transform:rotateX(66deg) rotateY(-18deg);animation:orbit-reverse 9s linear infinite}
+.neural-orbit i{position:absolute;left:17%;top:7%;width:9px;height:9px;border-radius:50%;background:#f4bd75;box-shadow:0 0 18px #f4bd75}
+.neural-core{position:relative;width:62%;height:62%;display:grid;place-items:center;color:#c4b5fd;border-radius:50%;background:radial-gradient(circle,#29314f99,#14283b66 68%,transparent 70%);overflow:hidden;animation:core-float 4.6s ease-in-out infinite}
+.neural-core svg{filter:drop-shadow(0 0 12px #a78bfa99);stroke:url(#brain-gradient);animation:brain-turn 18s ease-in-out infinite}
+.core-scan{position:absolute;inset:18% 0 auto;height:1px;background:linear-gradient(90deg,transparent,#67e8d1,transparent);box-shadow:0 0 15px #67e8d1;animation:scan-pass 3.8s ease-in-out infinite}
+.neural-node{position:absolute;width:7px;height:7px;border-radius:50%;background:#67e8d1;box-shadow:0 0 15px #67e8d1}
+.node-a{top:20%;right:20%;animation:node-pulse 2s infinite}
+.node-b{bottom:18%;left:20%;background:#f19bb8;box-shadow:0 0 15px #f19bb8;animation:node-pulse 2.7s .4s infinite}
+.node-c{top:50%;left:5%;background:#f4bd75;box-shadow:0 0 15px #f4bd75;animation:node-pulse 2.3s .8s infinite}
+@keyframes neural-arrive{from{opacity:0;transform:scale(.78) rotate(-12deg)}to{opacity:.96;transform:scale(1) rotate(0)}}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes orbit-reverse{to{transform:rotateX(66deg) rotateY(-18deg) rotate(-360deg)}}
+@keyframes brain-turn{0%,100%{transform:rotate(-5deg) scale(.98)}50%{transform:rotate(5deg) scale(1.04)}}
+@keyframes core-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes halo-breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes scan-pass{0%{top:16%;opacity:0}20%{opacity:1}80%{opacity:.8}100%{top:84%;opacity:0}}
+@keyframes node-pulse{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.45);opacity:1}}
+@keyframes section-arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes page-arrive{from{opacity:0;transform:translateY(16px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes card-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes row-arrive{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tab-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.neural-stage{right:-7%;top:26%;width:45vw;opacity:.38}.hero{max-width:65%}}
+@media(max-width:760px){.neural-stage{right:-14%;top:5%;width:62vw;opacity:.19}.hero{max-width:100%}.auth-side{background:radial-gradient(ellipse at 90% 5%,#332b4b 0%,#0d1725 46%)}}
+@media(prefers-reduced-motion:reduce){.neural-stage,.neural-orbit,.neural-halo,.neural-core,.neural-core svg,.core-scan,.neural-node{animation:none!important}}
