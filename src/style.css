@@ -109,3 +109,66 @@ button:focus-visible{outline:2px solid #b7a4ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.neural-stage,.neural-orbit,.neural-halo,.neural-core,.neural-core svg,.core-scan,.neural-node{animation:none!important}}
 
 @media(min-width:901px){.hero{max-width:58%}.neural-stage{right:1%;width:min(42vw,360px)}}
+
+
+/* VANTERA — restrained solid-color enterprise theme */
+:root{
+ --v-bg:#0d1723;--v-panel:#172535;--v-panel-raised:#1c2d3f;
+ --v-border:#2c4053;--v-text:#e8eef4;--v-muted:#9aabba;
+ --v-teal:#38b7a5;--v-teal-hover:#2b9e90;--v-gold:#d5a45f;
+ --v-blue:#4b83bd;--v-red:#c96e70;
+}
+.auth .visual{background:#101c2a!important}
+.auth-side{background:#111d2a!important}
+.visual:after{border-color:#31495b!important;box-shadow:0 0 0 48px #263b4b22,0 0 0 104px #263b4b12!important}
+.logo b{background:#38b7a5!important;box-shadow:none!important;color:#071a1a!important}
+.kicker{color:#72cfc2!important}
+.hero h1 i{color:#d5a45f!important;text-shadow:none!important}
+.tabs button.on{border-color:#38b7a5!important;color:#83d8ce!important}
+.auth-box input:focus,.auth-box select:focus{border-color:#38b7a5!important;box-shadow:0 0 0 3px #38b7a51a!important}
+.submit{background:#38b7a5!important;color:#09201d!important;box-shadow:none!important}
+.submit:hover{background:#2b9e90!important;box-shadow:0 7px 20px #38b7a526!important}
+.join{color:#72cfc2!important}
+.org>span,.user>span,.avatar{background:#294354!important;color:#a8ded8!important}
+.nav.active{background:#203b48!important;color:#a9e3db!important;box-shadow:inset 3px 0 #38b7a5!important}
+.nav:hover{background:#1c3040!important}
+.secure-card{color:#72cfc2!important}
+.main header{background:#142231!important;border-bottom:1px solid #2b3d4e!important}
+.stats article,.join-panel,.module{background:#182737!important;border-color:#2c4053!important;box-shadow:none!important}
+.stats article:nth-child(n){border-top:1px solid #2c4053!important}
+.stats article:nth-child(4n+1){border-left:3px solid #38b7a5!important}
+.stats article:nth-child(4n+2){border-left:3px solid #4b83bd!important}
+.stats article:nth-child(4n+3){border-left:3px solid #d5a45f!important}
+.stats article:nth-child(4n){border-left:3px solid #c96e70!important}
+.module:nth-child(4n+1) .module-icon{background:#203f40!important;color:#71d2c3!important}
+.module:nth-child(4n+2) .module-icon{background:#203b53!important;color:#8bb8e2!important}
+.module:nth-child(4n+3) .module-icon{background:#493b2a!important;color:#e1b978!important}
+.module:nth-child(4n) .module-icon{background:#493137!important;color:#df9698!important}
+.module:hover{background:#1d3042!important;border-color:#547186!important;box-shadow:0 12px 28px #02091266!important}
+.module:hover .module-icon{box-shadow:none!important}
+.primary-btn{background:#38b7a5!important;border:1px solid #38b7a5!important;color:#071c1a!important;box-shadow:none!important}
+.primary-btn:hover{background:#2b9e90!important;box-shadow:0 6px 18px #38b7a522!important}
+.outline-btn:hover,.resource-tabs button:hover,.resource-tabs button.selected{border-color:#38b7a5!important;color:#9de2d8!important;background:#1d3b42!important}
+.code code{color:#8ddbd1!important}
+.code button,.report-links button{background:#20394a!important;border-color:#38546a!important;color:#b6d4e9!important}
+.code button:hover,.report-links button:hover{background:#29485b!important}
+.data-card{background:#172535!important;border-color:#2c4053!important}
+.data-head,.table-toolbar{border-color:#2c4053!important}
+.table-scroll thead{background:#203246!important}
+tbody tr:hover{background:#1e3444!important}
+.record-modal{background:#172535!important;border-color:#344a5d!important}
+.form-grid input:not([type=checkbox]),.form-grid select,.form-grid textarea{background:#101c29!important;border-color:#344a5d!important}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:#38b7a5!important;box-shadow:0 0 0 3px #38b7a51a!important}
+.neural-stage{position:absolute;z-index:1;right:3%;top:23%;width:min(42vw,390px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;animation:brain-enter 1s ease-out both;filter:none!important}
+.brain-ring{position:absolute;border:2px solid #38b7a5;border-radius:50%;aspect-ratio:1}
+.ring-outer{inset:5%;border-color:#38b7a566;border-right-color:#d5a45f;animation:brain-orbit 16s linear infinite}
+.ring-inner{inset:15%;border-color:#4b83bd88;border-left-color:#38b7a5;animation:brain-orbit-reverse 11s linear infinite}
+.brain-art{width:70%;height:auto;object-fit:contain;filter:drop-shadow(0 0 20px #38b7a522);animation:brain-living 5s ease-in-out infinite;transform-origin:center}
+@keyframes brain-enter{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes brain-orbit{to{transform:rotate(360deg)}}
+@keyframes brain-orbit-reverse{to{transform:rotate(-360deg)}}
+@keyframes brain-living{0%,100%{transform:translateY(0) rotate(-2deg) scale(.98)}50%{transform:translateY(-8px) rotate(2deg) scale(1.02)}}
+.primary-btn:after,.submit:after,.code button:after{display:none!important}
+@media(max-width:900px){.neural-stage{right:-4%;top:25%;width:43vw;opacity:.42}.hero{max-width:66%}}
+@media(max-width:760px){.neural-stage{right:-12%;top:4%;width:58vw;opacity:.2}.hero{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.neural-stage,.brain-ring,.brain-art{animation:none!important}}
