@@ -505,3 +505,29 @@ button,input,select,textarea{max-width:100%}
 @media(hover:none){
  .stats article:hover,.module:hover,.primary-btn:hover,.outline-btn:hover{transform:none;box-shadow:none}
 }
+
+/* Final mobile drawer sizing and isolation */
+@media(max-width:760px){
+ .drawer{
+   width:min(280px,78vw)!important;
+   max-width:78vw!important;
+   box-sizing:border-box;
+   box-shadow:18px 0 48px #0009;
+   z-index:100!important;
+ }
+ .drawer.show{transform:translateX(0)!important}
+ .drawer-backdrop{
+   position:fixed!important;
+   inset:0!important;
+   width:100vw!important;
+   height:100dvh!important;
+   background:rgba(2,8,18,.97)!important;
+   opacity:1!important;
+   z-index:99!important;
+   backdrop-filter:blur(5px);
+ }
+ .main{position:relative;z-index:1}
+}
+@media(max-width:380px){
+ .drawer{width:min(270px,80vw)!important;max-width:80vw!important}
+}
