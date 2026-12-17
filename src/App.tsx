@@ -231,7 +231,7 @@ export default function App(){
   if(isOwner)return true;
   if(pageName==='Reports & BI')return can('reports','reports','view');
   const moduleKey=moduleKeyByPage[pageName];
-  return (resources[pageName]||[]).some(r=>can(moduleKey,r.table,'view')||(r.table==='tasks'&&can('projects','tasks','view_team'))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team')));
+  return (resources[pageName]||[]).some(r=>can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team')));
  };
  const refreshRolePermissions=async(roleId:string)=>{if(!db||!company)return;const{data,error:e}=await db.from('company_role_permissions').select('module_key,resource_key,action_key').eq('company_id',company.id).eq('role_id',roleId);if(e)throw e;const next:Record<string,boolean>={};for(const p of permissionItems)next[p[0]+':'+p[1]+':'+p[2]]=(data||[]).some((x:any)=>x.module_key===p[0]&&x.resource_key===p[1]&&x.action_key===p[2]);setPermissionDraft(next)};
  const createCustomRole=async()=>{if(!db||!company||!roleName.trim())return;setBusy(true);try{const{data,error:e}=await db.from('company_roles').insert({company_id:company.id,name:roleName.trim(),description:roleDescription,created_by:session.user.id}).select().single();if(e)throw e;setRoles(v=>[...v,data]);setSelectedRole(data.id);setRoleName('');setRoleDescription('');setNotice('Custom role created. Select its permissions below.')}catch(e:any){setError(e.message)}finally{setBusy(false)}};
@@ -267,7 +267,7 @@ export default function App(){
  const defaultTitles=defaultResourceTitles[page]||[];
  const savedTitles:string[]=(moduleSettings[moduleKey]?.visible_resources||[]);
  const visibleTitles=[...new Set([...defaultTitles,...savedTitles])];
- const resourceList=allResources.filter(r=>visibleTitles.includes(r.title));
+ const resourceList=allResources.filter(r=>visibleTitles.includes(r.title)&&(isOwner||can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team'))));
  const availableOptions=allResources.filter(r=>!visibleTitles.includes(r.title));
  const activeResource=resourceList[resourceIndex]||null;
  const addResourceOption=async(title:string)=>{
@@ -279,7 +279,7 @@ export default function App(){
      setModuleSettings(prev=>({...prev,[moduleKey]:next}));setResourceIndex(resourceList.length);setOptionModal(false);
    }catch(e:any){setError(e.message||'Could not add this option')}finally{setBusy(false)}
  };
- const loadRows=useCallback(async()=>{if(!db||!company||!activeResource)return;const mk=moduleKeyByPage[page];const resourceKey=activeResource.table;const allowed=can(mk,resourceKey,'view')||(resourceKey==='tasks'&&can('projects','tasks','view_team'))||(resourceKey==='attendance_records'&&can('hr','attendance_records','view_team'));if(!allowed){setRows([]);setError('You do not have permission to view this section.');return}setLoading(true);setError('');try{let q=db.from(activeResource.table).select('*').order('id',{ascending:false}).limit(200);const{data,error:e}=await q;if(e)throw e;setRows(data||[])}catch(e:any){setError(e.message||'Unable to load records')}finally{setLoading(false)}},[company,activeResource,page,permissions,profile?.role]);
+ const loadRows=useCallback(async()=>{if(!db||!company||!activeResource)return;const mk=moduleKeyByPage[page];const resourceKey=activeResource.table;const allowed=can(mk,resourceKey,'view')||(resourceKey==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')))||(resourceKey==='attendance_records'&&can('hr','attendance_records','view_team'));if(!allowed){setRows([]);setError('You do not have permission to view this section.');return}setLoading(true);setError('');try{let q=db.from(activeResource.table).select('*').order('id',{ascending:false}).limit(200);const{data,error:e}=await q;if(e)throw e;setRows(data||[])}catch(e:any){setError(e.message||'Unable to load records')}finally{setLoading(false)}},[company,activeResource,page,permissions,profile?.role]);
  useEffect(()=>{if(activeResource)loadRows();else setRows([])},[activeResource,loadRows]);
  useEffect(()=>{if(!db||!company)return;let cancelled=false;(async()=>{const count=async(table:string)=>{const{count,error}=await db!.from(table).select('*',{count:'exact',head:true});if(error)throw error;return count||0};try{const values=await Promise.all([count('customers'),count('sales_orders'),count('invoices'),count('employees'),count('products'),count('expenses')]);if(!cancelled)setOverview({customers:values[0],orders:values[1],invoices:values[2],employees:values[3],products:values[4],expenses:values[5]})}catch{}})();return()=>{cancelled=true}},[company]);
  const filteredRows=useMemo(()=>rows.filter(r=>!search||Object.values(r).some(v=>String(v??'').toLowerCase().includes(search.toLowerCase()))),[rows,search]);
