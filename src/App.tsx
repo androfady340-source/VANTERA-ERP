@@ -242,7 +242,7 @@ export default function App(){
   if(isOwner)return true;
   if(pageName==='Reports & BI')return can('reports','reports','view');
   const moduleKey=moduleKeyByPage[pageName];
-  return (resources[pageName]||[]).some(r=>can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team')));
+  return (resources[pageName]||[]).some(r=>can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')||can('projects','tasks','create')||can('projects','tasks','assign')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team')));
  };
  const refreshRolePermissions=async(roleId:string)=>{if(!db||!company)return;const{data,error:e}=await db.from('company_role_permissions').select('module_key,resource_key,action_key').eq('company_id',company.id).eq('role_id',roleId);if(e)throw e;const next:Record<string,boolean>={};for(const p of permissionItems)next[p[0]+':'+p[1]+':'+p[2]]=(data||[]).some((x:any)=>x.module_key===p[0]&&x.resource_key===p[1]&&x.action_key===p[2]);setPermissionDraft(next)};
  const createCustomRole=async()=>{if(!db||!company||!roleName.trim())return;setBusy(true);try{const{data,error:e}=await db.from('company_roles').insert({company_id:company.id,name:roleName.trim(),description:roleDescription,created_by:session.user.id}).select().single();if(e)throw e;setRoles(v=>[...v,data]);setSelectedRole(data.id);setRoleName('');setRoleDescription('');setNotice('Custom role created. Select its permissions below.')}catch(e:any){setError(e.message)}finally{setBusy(false)}};
@@ -278,7 +278,7 @@ export default function App(){
  const defaultTitles=defaultResourceTitles[page]||[];
  const savedTitles:string[]=(moduleSettings[moduleKey]?.visible_resources||[]);
  const visibleTitles=[...new Set([...defaultTitles,...savedTitles])];
- const resourceList=allResources.filter(r=>visibleTitles.includes(r.title)&&(isOwner||can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team'))));
+ const resourceList=allResources.filter(r=>visibleTitles.includes(r.title)&&(isOwner||can(moduleKey,r.table,'view')||(r.table==='tasks'&&(can('projects','tasks','view_team')||can('projects','tasks','update_assigned')||can('projects','tasks','create')||can('projects','tasks','assign')))||(r.table==='attendance_records'&&can('hr','attendance_records','view_team'))));
  const availableOptions=allResources.filter(r=>!visibleTitles.includes(r.title));
  const activeResource=resourceList[resourceIndex]||null;
  const addResourceOption=async(title:string)=>{
