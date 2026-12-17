@@ -265,10 +265,12 @@ export default function App(){
    const next:Record<string,boolean>={};
    for(const p of data||[])next[permissionKey(p.module_key,p.resource_key,p.action_key)]=true;
    setPermissions(next);
-   if(page!=='Overview'&&page!=='Administration & Security'&&!canOpenPage(page))setPage('Overview');
   });
   return()=>{cancelled=true}
- },[session,company,profile?.role,permissions,page]);
+ },[session,company,profile?.role]);
+ useEffect(()=>{
+  if(page!=='Overview'&&page!=='Administration & Security'&&!canOpenPage(page))setPage('Overview');
+ },[permissions,page,profile?.role]);
 
  useEffect(()=>{if(!db||!company)return;let cancelled=false;db.from('company_modules').select('module_key,settings').eq('company_id',company.id).then(({data,error:e})=>{if(cancelled)return;if(e){setError(e.message);return}const next:Record<string,any>={};(data||[]).forEach((row:any)=>{next[row.module_key]=row.settings||{}});setModuleSettings(next)});return()=>{cancelled=true}},[company]);
  const submit=async(e:FormEvent)=>{e.preventDefault();setError('');setNotice('');if(!ready||!db){setError('Database connection is not configured.');return}setBusy(true);try{if(mode==='register'){const{data,error}=await db.auth.signUp({email:email.trim(),password,options:{data:{company_name:companyName.trim(),full_name:fullName.trim(),business_type:business,country:country.trim()}}});if(error)throw error;if(data.session){setSession(data.session);setNotice('Company created successfully.')}else setNotice('Email confirmation is still enabled in Supabase Auth. Disable it in Authentication → Providers → Email to allow immediate sign-in.')}else if(mode==='join'){const{data,error}=await db.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;const{error:joinError}=await db.rpc('join_company',{p_join_code:code.trim().toUpperCase(),p_full_name:fullName.trim()});if(joinError)throw joinError;setSession(data.session)}else{const{data,error}=await db.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;setSession(data.session)}}catch(e:any){setError(e.message||'Unable to continue')}finally{setBusy(false)}};
