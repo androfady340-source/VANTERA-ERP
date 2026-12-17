@@ -226,7 +226,7 @@ export default function App(){
  })();
  const permissionKey=(moduleKey:string,resourceKey:string,action:string)=>moduleKey+':'+resourceKey+':'+action;
  const isOwner=profile?.role==='owner'||profile?.role==='admin';
- const can=(moduleKey:string,resourceKey:string,action:string)=>isOwner||permissions[permissionKey(moduleKey,resourceKey,action)]===true;
+ const can=(moduleKey:string,resourceKey:string,action:string)=>isOwner||permissions[permissionKey(moduleKey,resourceKey,action)]===true||(moduleKey==='hr'&&resourceKey==='attendance_records'&&action!=='view'&&permissions[permissionKey('hr','attendance_records','manage')]===true);
  const canOpenPage=(pageName:string)=>{
   if(isOwner)return true;
   if(pageName==='Reports & BI')return can('reports','reports','view');
